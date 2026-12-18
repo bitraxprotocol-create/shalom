@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de afiliados | SHALOM PRO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #c71932;
+  --dark: #252525;
+  --gray: #687078;
+  --border: #e1e4e8;
+  --background: #f3f4f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--dark);
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  font-size: 16px;
+}
+
+header {
+  background: white;
+  border-bottom: 3px solid var(--red);
+  padding: 18px 6%;
+}
+
+.header-content {
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-area {
+  width: 190px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Coloca tu logo dentro de este espacio */
+
+.logo-area img {
+  max-width: 100%;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.header-label {
+  color: var(--red);
+  font-weight: 700;
+  font-family: Poppins, sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1050px;
+  margin: 42px auto;
+  padding: 0 20px;
+}
+
+.page-heading {
+  margin-bottom: 25px;
+}
+
+.page-heading h1 {
+  font-family: Poppins, sans-serif;
+  font-size: 27px;
+  margin: 0 0 7px;
+  font-weight: 600;
+}
+
+.page-heading p {
+  color: var(--gray);
+  margin: 0;
+  font-size: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.sidebar {
+  background: var(--red);
+  color: white;
+  padding: 27px 23px;
+  border-radius: 5px;
+}
+
+.sidebar h2 {
+  font-family: Poppins, sans-serif;
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 15px;
+}
+
+.sidebar p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 23px;
+  color: #fff0f1;
+}
+
+.sidebar-line {
+  border-top: 1px solid rgba(255,255,255,.3);
+  padding-top: 17px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 30px;
+}
+
+.section-title {
+  font-family: Poppins, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section {
+  margin-bottom: 30px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 12px;
+  border: 1px solid #d6d9dd;
+  border-radius: 4px;
+  background: white;
+  color: #292929;
+  font: inherit;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(199,25,50,.08);
+}
+
+.account-box {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+
+.account-heading {
+  font-family: Poppins, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.conditional {
+  display: none;
+  margin-top: 13px;
+}
+
+.radio-row {
+  display: flex;
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.radio-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 400;
+}
+
+.radio-row input {
+  width: auto;
+  min-height: auto;
+  accent-color: var(--red);
+}
+
+.notice {
+  background: #f8f8f8;
+  border-left: 3px solid var(--red);
+  padding: 13px 15px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.submit-button {
+  border: 0;
+  background: var(--red);
+  color: white;
+  padding: 14px 24px;
+  min-height: 49px;
+  border-radius: 4px;
+  font-family: Poppins, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.submit-button:hover {
+  background: #a9152a;
+}
+
+.success {
+  display: none;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.success h2 {
+  color: #237a48;
+  font-family: Poppins, sans-serif;
+}
+
+.success p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #7b8187;
+  padding: 25px 15px;
+  font-size: 13px;
+}
+
+@media(max-width: 760px) {
+  main {
+    margin: 25px auto;
+    padding: 0 13px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 20px;
+  }
+
+  .form-card {
+    padding: 20px 15px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .page-heading h1 {
+    font-size: 22px;
+  }
+
+  .header-label {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo-area">
+      <!-- COLOCA AQUÍ TU LOGO -->
+      <!-- Ejemplo: <img src="logo.png" alt="Logo SHALOM PRO"> -->
+    </div>
+    <div class="header-label">REGISTRO DE AFILIADOS</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-heading">
+    <h1>Formulario de afiliación</h1>
+    <p>Complete sus datos para iniciar su solicitud de afiliación a SHALOM PRO.</p>
+  </div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h2>Bienvenido a SHALOM PRO</h2>
+      <p>Registre sus datos personales y bancarios para que nuestro equipo pueda evaluar su solicitud.</p>
+      <div class="sidebar-line">
+        <strong>Importante</strong><br>
+        Verifique que la información ingresada sea correcta y que las cuentas bancarias estén a su nombre.
+      </div>
+    </aside>
+
+    <section class="form-card">
+
+      <form id="affiliateForm">
+
+        <div id="formContent">
+
+          <div class="form-section">
+            <h3 class="section-title">01. Datos personales</h3>
+            <div class="fields">
+
+              <div class="field">
+                <label for="nombre">Nombre *</label>
+                <input id="nombre" name="nombre" required>
+              </div>
+
+              <div class="field">
+                <label for="apellido">Apellido *</label>
+                <input id="apellido" name="apellido" required>
+              </div>
+
+              <div class="field full">
+                <label for="direccion">Dirección completa *</label>
+                <input id="direccion" name="direccion" required>
+              </div>
+
+              <div class="field full">
+                <label for="telefono">Número de teléfono *</label>
+                <input id="telefono" name="telefono" type="tel" required>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-title">02. Cuentas bancarias</h3>
+
+            <div class="notice">
+              Registre hasta tres cuentas bancarias que estén a su nombre para recibir el pago de sus comisiones.
+            </div>
+
+            <div id="accounts"></div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="section-title">03. Información empresarial</h3>
+
+            <label>¿Tiene empresa?</label>
+
+            <div class="radio-row">
+              <label><input type="radio" name="empresa" value="Sí" onchange="toggleCompany(true)"> Sí</label>
+              <label><input type="radio" name="empresa" value="No" checked onchange="toggleCompany(false)"> No</label>
+            </div>
+
+            <div id="companyFields" class="conditional">
+              <div class="fields">
+                <div class="field">
+                  <label for="empresaNombre">Nombre de la empresa *</label>
+                  <input id="empresaNombre" name="empresaNombre">
+                </div>
+
+                <div class="field">
+                  <label for="ruc">RUC *</label>
+                  <input id="ruc" name="ruc" maxlength="11" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice">
+            Al enviar este formulario, declara que los datos proporcionados son correctos y autoriza su revisión para evaluar su solicitud de afiliación.
+          </div>
+
+          <button class="submit-button" id="submitButton" type="submit">
+            ENVIAR SOLICITUD
+          </button>
+
+        </div>
+
+        <div class="success" id="successMessage">
+          <h2>Solicitud recibida</h2>
+          <p>Su solicitud ha sido recibida por nuestro equipo para su evaluación.</p>
+        </div>
+
+      </form>
+
+    </section>
+  </div>
+</main>
+
+<footer>
+  SHALOM PRO · Formulario de registro de afiliados
+</footer>
+
+<script>
+const accountContainer = document.getElementById('accounts');
+
+const banks = [
+  'BCP',
+  'BBVA',
+  'Interbank',
+  'Scotiabank',
+  'Banco de la Nación',
+  'BanBif',
+  'Caja Arequipa',
+  'Caja Huancayo',
+  'Otro banco'
+];
+
+for (let i = 1; i <= 3; i++) {
+  const options = banks.map(bank =>
+    `<option value="${bank}">${bank}</option>`
+  ).join('');
+
+  accountContainer.innerHTML += `
+    <div class="account-box">
+      <div class="account-heading">CUENTA BANCARIA ${i}</div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="banco${i}">Entidad bancaria</label>
+          <select id="banco${i}" name="banco${i}" onchange="toggleOtherBank(${i})">
+            <option value="">Seleccione un banco</option>
+            ${options}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="numero${i}">Número de cuenta</label>
+          <input id="numero${i}" name="numero${i}" placeholder="Ingrese su número">
+        </div>
+
+        <div class="field full">
+          <label for="cci${i}">CCI (opcional)</label>
+          <input id="cci${i}" name="cci${i}" placeholder="Código de cuenta interbancario">
+        </div>
+
+        <div class="field full conditional" id="otherBank${i}">
+          <label for="otherBankName${i}">Nombre del otro banco</label>
+          <input id="otherBankName${i}" name="otherBankName${i}" placeholder="Escriba el nombre de la entidad">
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleOtherBank(number) {
+  const selected = document.getElementById('banco' + number).value;
+  const field = document.getElementById('otherBank' + number);
+  const input = document.getElementById('otherBankName' + number);
+
+  field.style.display = selected === 'Otro banco' ? 'flex' : 'none';
+  input.required = selected === 'Otro banco';
+}
+
+function toggleCompany(show) {
+  const fields = document.getElementById('companyFields');
+  const nombre = document.getElementById('empresaNombre');
+  const ruc = document.getElementById('ruc');
+
+  fields.style.display = show ? 'block' : 'none';
+  nombre.required = show;
+  ruc.required = show;
+}
+
+const form = document.getElementById('affiliateForm');
+
+form.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById('submitButton');
+  button.disabled = true;
+  button.textContent = 'ENVIANDO...';
+
+  const data = Object.fromEntries(new FormData(form).entries());
+
+  /*
+    IMPORTANTE:
+    Coloca aquí la dirección HTTPS de tu backend seguro.
+    El backend será quien envíe los datos al bot de Telegram.
+    NUNCA pongas el token del bot de Telegram en este HTML.
+  */
+
+  const BACKEND_URL = 'https://TU-DOMINIO.com/api/afiliados';
+
+  try {
+    if (BACKEND_URL.includes('TU-DOMINIO')) {
+      throw new Error('Falta configurar el servidor.');
+    }
+
+    const response = await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      throw new Error('No se pudo enviar la solicitud.');
+    }
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMessage').style.display = 'block';
+
+  } catch (error) {
+    alert('No se pudo enviar la solicitud. Inténtelo nuevamente más tarde.');
+    button.disabled = false;
+    button.textContent = 'ENVIAR SOLICITUD';
+  }
+});
+</script>
+
+</body>
+</html>
